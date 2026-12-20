@@ -22,6 +22,10 @@
 ### Releases
 
 
+### v1.3.1 - 20 December, 2026
+
+* **<span class="green">ENHANCED</span>** Per [Issue 54](https://github.com/MartinPacker/mdpre/issues/54) to allow variables to be treated as arrays.
+
 ### v1.3 - 1 October, 2026
 
 * **<span class="blue">NEW</span>** [Issue 55](https://github.com/MartinPacker/mdpre/issues/55): `-r filename.opml` emits a resource tree as an OPML file.

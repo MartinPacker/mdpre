@@ -1357,7 +1357,7 @@ body .markdown-body
 <h1 id="markdown-preprocessor-user-guide">Markdown Preprocessor User Guide<a class="headerlink" href="#markdown-preprocessor-user-guide" title="Permanent link"></a></h1>
 <p>This document describes the mdpre Markdown preprocessor.</p>
 <p>In this document we&rsquo;ll refer to it as &ldquo;mdpre&rdquo;, pronounced &ldquo;em dee pree&rdquo;.</p>
-<p>This document was converted to HTML at 17&colon;40 on 26 September&comma; 2026.</p>
+<p>This document was converted to HTML at 15&colon;54 on 13 December&comma; 2026.</p>
 <h3 id="table-of-contents">Table Of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link"></a></h3>
 <ul>
 <li><a href="#why-a-preprocessor">Why A Preprocessor?</a></li>
@@ -1379,7 +1379,10 @@ body .markdown-body
 <li><a href="#comments-with">Comments with <code>=.</code></a></li>
 <li><a href="#including-files-with-include">Including files with <code>=include</code></a></li>
 <li><a href="#defining-variables-with-def">Defining Variables With <code>=def</code></a><ul>
-<li><a href="#substituting-variables-in-text">Substituting Variables In Text</a></li>
+<li><a href="#substituting-variables-in-text">Substituting Variables In Text</a><ul>
+<li><a href="#treating-a-variable-as-an-array">Treating A Variable As An Array</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a href="#undefining-variables-with-undef">Undefining Variables With <code>=undef</code></a></li>
@@ -1713,10 +1716,20 @@ Again, applicability is platform specific.</p>
 </code></pre>
 <p>If you don&rsquo;t terminate the use of the variable with a semicolon it won&rsquo;t be substituted unless one of the following is true:</p>
 <ul>
-<li>The variable name is terminated by a space. (The space will be preserved.)</li>
+<li>The variable name is terminated by a space. (The space will be preserved.) Likewise a tab character.</li>
 <li>The variable name is at the end of the line. (The newline will be preserved.)</li>
 </ul>
 <p>If the variable isn&rsquo;t defined at the point of usage it won&rsquo;t be substituted.</p>
+<h5 id="treating-a-variable-as-an-array">Treating A Variable As An Array<a class="headerlink" href="#treating-a-variable-as-an-array" title="Permanent link"></a></h5>
+<p>If you define a variable to contain a list of space-separated words you can use it like an array.
+For example,</p>
+<pre><code>=def systems SYSA SYSB 3090 A580
+</code></pre>
+<p>could be used as a variable in its own right.
+Here you would refer to it with <code>&amp;systems;</code>.</p>
+<p>But you can also refer to individual words. For example <code>&amp;systems[1];</code> would yield &ldquo;SYSA&rdquo; and <code>&amp;systems[3];</code> would yield &ldquo;3090&rdquo;.
+The first word has the subscript &ldquo;1&rdquo;, and so on.</p>
+<p><strong>NOTE:</strong> You can&rsquo;t use a variable as a subscript.</p>
 <h3 id="undefining-variables-with-undef">Undefining Variables With <code>=undef</code><a class="headerlink" href="#undefining-variables-with-undef" title="Permanent link"></a></h3>
 <p>Just as you can use <code>=def</code> to define a variable you can remove it from the variable table using <code>=undef</code>. For example,</p>
 <pre><code>=undef xyzzy

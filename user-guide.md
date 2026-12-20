@@ -116,7 +116,7 @@ This document describes the mdpre Markdown preprocessor.
 
 In this document we'll refer to it as "mdpre", pronounced "em dee pree".
 
-This document was converted to HTML at 17&colon;40 on 26 September&comma; 2026.
+This document was converted to HTML at 15&colon;54 on 13 December&comma; 2026.
 
 ### Table Of Contents
 
@@ -138,6 +138,7 @@ This document was converted to HTML at 17&colon;40 on 26 September&comma; 2026.
 	* [Including files with `=include`](#including-files-with-include)
 	* [Defining Variables With `=def`](#defining-variables-with-def)
 		* [Substituting Variables In Text](#substituting-variables-in-text)
+			* [Treating A Variable As An Array](#treating-a-variable-as-an-array)
 	* [Undefining Variables With `=undef`](#undefining-variables-with-undef)
 	* [Incrementing Integer Variables Wth `=inc`](#incrementing-integer-variables-wth-inc)
 	* [Decrementing Integer Variables Wth `=dec`](#decrementing-integer-variables-wth-dec)
@@ -533,10 +534,25 @@ will produce:
 
 If you don't terminate the use of the variable with a semicolon it won't be substituted unless one of the following is true:
 
-* The variable name is terminated by a space. (The space will be preserved.)
+* The variable name is terminated by a space. (The space will be preserved.) Likewise a tab character.
 * The variable name is at the end of the line. (The newline will be preserved.)
 
 If the variable isn't defined at the point of usage it won't be substituted.
+
+##### Treating A Variable As An Array
+
+If you define a variable to contain a list of space-separated words you can use it like an array.
+For example,
+
+	=def systems SYSA SYSB 3090 A580
+
+could be used as a variable in its own right.
+Here you would refer to it with `&systems;`.
+
+But you can also refer to individual words. For example `&systems[1];` would yield "SYSA" and `&systems[3];` would yield "3090".
+The first word has the subscript "1", and so on.
+
+**NOTE:** You can't use a variable as a subscript.
 
 ### Undefining Variables With `=undef`
 

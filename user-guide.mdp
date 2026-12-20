@@ -498,10 +498,25 @@ will produce:
 
 If you don't terminate the use of the variable with a semicolon it won't be substituted unless one of the following is true:
 
-* The variable name is terminated by a space. (The space will be preserved.)
+* The variable name is terminated by a space. (The space will be preserved.) Likewise a tab character.
 * The variable name is at the end of the line. (The newline will be preserved.)
 
 If the variable isn't defined at the point of usage it won't be substituted.
+
+##### Treating A Variable As An Array
+
+If you define a variable to contain a list of space-separated words you can use it like an array.
+For example,
+
+	=def systems SYSA SYSB 3090 A580
+
+could be used as a variable in its own right.
+Here you would refer to it with `&systems;`.
+
+But you can also refer to individual words. For example `&systems[1];` would yield "SYSA" and `&systems[3];` would yield "3090".
+The first word has the subscript "1", and so on.
+
+**NOTE:** You can't use a variable as a subscript.
 
 ### Undefining Variables With `=undef`
 

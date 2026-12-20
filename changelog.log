@@ -1,8 +1,8 @@
 
-mdpre Markdown Preprocessor v1.2.2+ (26 September, 2026)
-========================================================
+mdpre Markdown Preprocessor v1.3+ (13 December, 2026)
+=====================================================
 
-Cheetah templating engine not imported
+Cheetah templating engine imported
 
 - opened <stdout> for writing
 Def makefile = file-3
@@ -13,9 +13,9 @@ Def output = stdout
 
 Def input = stdin
 
-Def node = bluemac.local
+Def node = Mac.domain_not_set.invalid
 
-Def version = Darwin Kernel Version 27.0.0: Tue Aug 11 21:22:49 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6000
+Def version = Darwin Kernel Version 27.4.0: Sat Dec  5 00:11:05 PST 2026; root:xnu-13432.80.42~45/RELEASE_ARM64_T6000
 
 Def architecture = 64bit Mach-O
 
@@ -23,7 +23,7 @@ Def machine = arm64
 
 Def system = Darwin
 
-Def release = 27.0.0
+Def release = 27.4.0
 
 Def python_version = 3.14.3
 
@@ -31,27 +31,29 @@ Def python_implementation = CPython
 
 Def processor = arm
 
-Def mdpre_date = 26 September, 2026
+Def mdpre_date = 13 December, 2026
 
-Def mdpre_level = 1.2.2+
+Def mdpre_level = 1.3+
 
 Def userid = martinpacker
 
-Def day = 1
+Def day = 20
 
-Def month = October
+Def month = December
 
 Def year = 2026
 
-Def time = 14&colon;02
+Def time = 15&colon;41
 
-Def date = 1 October&comma; 2026
+Def date = 20 December&comma; 2026
 
 This Is The Change Log For mdpre Markdown Preprocessor
 
 Table Of Contents - spec '2 2 Releases'
 
 2 2 Releases
+..... .....  v1.3.1 - 20 December, 2026
+
 ..... .....  v1.3 - 1 October, 2026
 
 ..... .....  v1.2.2 - 31 August, 2026
@@ -130,7 +132,7 @@ Table Of Contents - spec '2 2 Releases'
 
 ..... .....  v0.0 - 12 March, 2018
 
---------------------------------------------------------
+-----------------------------------------------------
 - Processing completed.
---------------------------------------------------------
+-----------------------------------------------------
 
