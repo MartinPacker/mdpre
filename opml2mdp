@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""
+opml2mdp - Reads an OPML file and creates a mdp tree of files
+
+Use -h for help
+"""
+import sys
+import xml.etree.ElementTree as ET
+
+lastFileLevel = 2
+lastHeadingLevel = 3
+
+filenames = set()
+filenameIncrementer = 1
+def confectFilename(sourceString):
+    
+    filename = (sourceString
+      .replace(" ", "_")
+      .replace("\"", "")
+      .replace("'", "")
+      .replace(".", "")
+      .lower()
+    )
+    
+    if filename in filenames:
+        filename = filename + str(filenameIncrementer)
+        
+        filenameIncrementer += 1
+    
+    filenames.add(filename)
+        
+    filename = filename + ".mdp"
+
+    return filename
+    
+def handleLevel(level, element):
+    text = element.attrib['text']
+
+    if level < lastFileLevel:
+
+        filename = confectFilename(text)
+    
+    
+        fileText = "#" * level + f" {text}\n\n" 
+    
+        for child in element:
+            childFilename = handleLevel(level + 1, child)
+            fileText += f"=include {childFilename}\n"
+
+        with open(filename, "w", encoding="utf-8") as file:
+            file.write(fileText)
+
+        return filename
+
+    elif level == lastFileLevel:
+        filename = confectFilename(text)
+
+        fileText = "#" * level + f" {text}\n\n" 
+        for child in element:
+            fileText += handleLevel(level + 1, child) + "\n"
+        
+        with open(filename, "w", encoding="utf-8") as file:
+            file.write(fileText)
+
+        return filename
+
+    elif level <= lastHeadingLevel:
+        fileText = "#" * level + f" {text}\n\n" 
+
+        for child in element:
+            fileText += handleLevel(level + 1, child)
+        
+        return fileText
+
+    else:
+        fileText = "  " * (level - lastHeadingLevel ) +f"* {text}\n" 
+
+        for child in element:
+            fileText += handleLevel(level + 1, child)
+        
+        return fileText
+        
+input_file = "\n".join(sys.stdin.readlines())
+
+root = ET.fromstring(input_file)
+
+head = None
+body = None
+for child in root:
+    if child.tag == "head":
+        head = child
+    elif child.tag == "body":
+        body = child
+
+if body == None:
+    print("No body element in the input stream")
+    sys.exit(1)
+    
+# Can continue as body element found
+
+for child in body:
+    handleLevel(1, child)
