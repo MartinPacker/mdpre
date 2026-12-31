@@ -10,8 +10,69 @@ import xml.etree.ElementTree as ET
 lastFileLevel = 2
 lastHeadingLevel = 3
 
+arguments = len(sys.argv) - 1
+
+lastArgument = ""
+
+opml2mdp_level = "1.3.1+"
+opml2mdp_date = "31 December, 2026"
+banner = "opml2mdp OPML to .mdp converter v" + opml2mdp_level + " (" + opml2mdp_date + ")"
+
+# Check if only purpose of the run is to pick up the version
+if arguments > 0:
+    if sys.argv[1] == "--version":
+        sys.stderr.write("\n" + banner + "\n\n")
+
+        exit()
+
+
+# Argument parsing
+for arg in range(1, arguments + 1):
+    argument = sys.argv[arg]
+
+    if argument == "-f":
+        if arg > arguments - 1:
+            sys.stderr.write("-f with no file depth parameter. Ignoring\n")
+        else:
+            # Parameter after -f is maximum file depth
+            try:
+                fileDepthParameter = int(sys.argv[arg + 1])
+                
+                lastFileLevel = fileDepthParameter
+
+                if fileDepthParameter < 1:
+                    sys.stderr.write("File depth is less than 1. Ignoring\n")
+
+                else:
+                    lastFileLevel = fileDepthParameter
+
+            except:
+                sys.stderr.write("File depth is not an integer. Ignoring\n")
+
+    elif argument == "-b":
+        if arg > arguments - 1:
+            sys.stderr.write("-b with no bullet level parameter. Ignoring\n")
+        else:
+            # Parameter after -b is first bullet level - so 1 more than last heading level
+            try:
+                PotentialFirstBulletLevel = int(sys.argv[arg + 1])
+                
+                if PotentialFirstBulletLevel < 2:
+                    sys.stderr.write("First bullet level is less than 2. Ignoring\n")
+
+                elif PotentialFirstBulletLevel < lastFileLevel + 1:
+                    sys.stderr.write("First bullet level is no more than file depth parameter. Ignoring\n")
+                
+                else:
+                    lastHeadingLevel = PotentialFirstBulletLevel - 1
+                
+            except:
+                sys.stderr.write("First bullet level is not an integer. Ignoring\n")
+
+
 filenames = set()
 filenameIncrementer = 1
+
 def confectFilename(sourceString):
     
     filename = (sourceString
