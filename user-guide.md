@@ -116,7 +116,7 @@ This document describes the mdpre Markdown preprocessor.
 
 In this document we'll refer to it as "mdpre", pronounced "em dee pree".
 
-This document was converted to HTML at 15&colon;54 on 13 December&comma; 2026.
+This document was converted to HTML at 14&colon;42 on 1 January&comma; 2026.
 
 ### Table Of Contents
 
@@ -126,7 +126,11 @@ This document was converted to HTML at 15&colon;54 on 13 December&comma; 2026.
 	* [Printing The Version](#printing-the-version)
 	* [Verbose Mode](#verbose-mode)
 	* [Creating A Make File Fragment](#creating-a-make-file-fragment)
-	* [Creating A Resource Dependency Tree In OPML Format](#creating-a-resource-dependency-tree-in-opml-format)
+	* [OPML Support](#opml-support)
+		* [Creating A Resource Dependency Tree In OPML Format](#creating-a-resource-dependency-tree-in-opml-format)
+		* [Making A `.mdp` Tree Of Files From An OPML File](#making-a-mdp-tree-of-files-from-an-opml-file)
+* [My First Section](#my-first-section)
+* [My Second Section](#my-second-section)
 	* [Defining Variables](#defining-variables)
 	* [Filenames](#filenames)
 	* [Specifying Filenames On The Command Line](#specifying-filenames-on-the-command-line)
@@ -312,10 +316,17 @@ The default is not to - as it is more likely you won't want to regenerate the ma
 
 You can use the `-m` and [`-r`](#creating-a-resource-dependency-tree-in-opml-format) command line options in the same mdpre run.
 
-### Creating A Resource Dependency Tree In OPML Format
+### OPML Support
 
-OPML is a widely used XML-based format for describing trees.
+[OPML](https://opml.org/) is a widely used XML-based format for describing trees.
 The "O" stands for "Outline" but it has more general applications.
+
+The mdpre project has two items of OPML support:
+
+* The ability to [emit an OPML resource dependency file](#creating-a-resource-dependency-tree-in-opml-format).
+* The ability to read an OPML file and [create a tree of `.mdp` files](#making-a-mdp-tree-of-files-from-an-opml-file) from it.
+
+#### Creating A Resource Dependency Tree In OPML Format
 
 You can create an OMPL file that documents the dependencies mdpre infers.
 These are in two categories:
@@ -364,6 +375,81 @@ For example:
 	mdpre < document.mdp > document.md 2> document.log -r document.opml
 
 You can use the `-r` and [`-m`](#creating-a-make-file-fragment) command line options in the same mdpre run.
+
+**NOTE:** Because the OPML standard does not cover graphics the `.png` files in the above example won't be seen as graphics by a typical outlining program.
+
+#### Making A `.mdp` Tree Of Files From An OPML File
+
+You might want to start your writing project with an outlining program.
+Many of these can export the outline as an OPML file.
+(These might not be faithful and complete exports - for example if they contain graphics.)
+
+The opml2mdp program converts such an OPML file to a *tree* of `.mdp` files.
+(A tree might comprise a single file, or it might comprise several; That is your choice.)
+
+opml2mdp is included in mdpre.
+The following invokes opml2mdp, reading the file `test.opml`.
+
+    opml2mdp < test.opml
+
+For each `<outline>` element the `text` attribute will be used.
+(No other elements or attributes will be used.)
+
+Without any command line parameters opml2mdp will convert the input file to multiple output files:
+
+* A separate `.mdp` file will be created for each outline item for the first two levels in the hierarchy. <br/><br/>The file names are derived from the `text` attribute and are designed to be unique.<br/>&nbsp;
+* Each level in the hierarchy will become a Markdown heading - up to the first three.
+* For the fourth and subsequent levels in the hierarchy each element will become a bulleted list.
+
+You can override the number of file levels and the level at which bulleting begins.
+For example:
+
+    opml2mdp -f 1 -b 3 < test.opml
+
+will:
+
+* Only create a file at the top level, in effect causing opml2mdp to output a single file. <br/><br/>This would be handy if you weren't running mdpre with the resulting Markdown. <br/>&nbsp;
+* Only create two levels of heading, with the third and subsequent levels being bulleted.
+
+For example, suppose in the above example test.opml consisted of
+
+```
+<?xml version="1.0"?>
+<opml version="1.0">
+<head>
+</head>
+<body>
+<outline text="My Document">
+  <outline text="My First Section">
+    <outline text="Bullet One">
+      <outline text="Sub-bullet A">
+      </outline>
+    </outline>
+    <outline text="Bullet Two">
+    </outline>
+  </outline>
+  <outline text="My Second Section">
+  </outline>
+</outline>
+</body>
+</opml>
+```
+
+opml2mdp would create a single file `my-document.mdp`, whose contents are:
+
+```
+# My Document
+
+## My First Section
+
+* Bullet One
+  * Sub-Bullet A
+* Bullet Two
+
+## My Second Section
+
+```
+
 
 ### Defining Variables
 

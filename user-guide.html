@@ -1357,7 +1357,7 @@ body .markdown-body
 <h1 id="markdown-preprocessor-user-guide">Markdown Preprocessor User Guide<a class="headerlink" href="#markdown-preprocessor-user-guide" title="Permanent link"></a></h1>
 <p>This document describes the mdpre Markdown preprocessor.</p>
 <p>In this document we&rsquo;ll refer to it as &ldquo;mdpre&rdquo;, pronounced &ldquo;em dee pree&rdquo;.</p>
-<p>This document was converted to HTML at 15&colon;54 on 13 December&comma; 2026.</p>
+<p>This document was converted to HTML at 14&colon;42 on 1 January&comma; 2026.</p>
 <h3 id="table-of-contents">Table Of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link"></a></h3>
 <ul>
 <li><a href="#why-a-preprocessor">Why A Preprocessor?</a></li>
@@ -1366,7 +1366,15 @@ body .markdown-body
 <li><a href="#printing-the-version">Printing The Version</a></li>
 <li><a href="#verbose-mode">Verbose Mode</a></li>
 <li><a href="#creating-a-make-file-fragment">Creating A Make File Fragment</a></li>
+<li><a href="#opml-support">OPML Support</a><ul>
 <li><a href="#creating-a-resource-dependency-tree-in-opml-format">Creating A Resource Dependency Tree In OPML Format</a></li>
+<li><a href="#making-a-mdp-tree-of-files-from-an-opml-file">Making A <code>.mdp</code> Tree Of Files From An OPML File</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#my-first-section">My First Section</a></li>
+<li><a href="#my-second-section">My Second Section</a><ul>
 <li><a href="#defining-variables">Defining Variables</a></li>
 <li><a href="#filenames">Filenames</a></li>
 <li><a href="#specifying-filenames-on-the-command-line">Specifying Filenames On The Command Line</a></li>
@@ -1553,9 +1561,15 @@ Here is an example:</p>
 <p>The idea here is to allow you to specify a make file fragment is generated.
 The default is not to - as it is more likely you won&rsquo;t want to regenerate the make file fragment every time you run mdpre.</p>
 <p>You can use the <code>-m</code> and <a href="#creating-a-resource-dependency-tree-in-opml-format"><code>-r</code></a> command line options in the same mdpre run.</p>
-<h3 id="creating-a-resource-dependency-tree-in-opml-format">Creating A Resource Dependency Tree In OPML Format<a class="headerlink" href="#creating-a-resource-dependency-tree-in-opml-format" title="Permanent link"></a></h3>
-<p>OPML is a widely used XML-based format for describing trees.
+<h3 id="opml-support">OPML Support<a class="headerlink" href="#opml-support" title="Permanent link"></a></h3>
+<p><a href="https://opml.org/">OPML</a> is a widely used XML-based format for describing trees.
 The &ldquo;O&rdquo; stands for &ldquo;Outline&rdquo; but it has more general applications.</p>
+<p>The mdpre project has two items of OPML support:</p>
+<ul>
+<li>The ability to <a href="#creating-a-resource-dependency-tree-in-opml-format">emit an OPML resource dependency file</a>.</li>
+<li>The ability to read an OPML file and <a href="#making-a-mdp-tree-of-files-from-an-opml-file">create a tree of <code>.mdp</code> files</a> from it.</li>
+</ul>
+<h4 id="creating-a-resource-dependency-tree-in-opml-format">Creating A Resource Dependency Tree In OPML Format<a class="headerlink" href="#creating-a-resource-dependency-tree-in-opml-format" title="Permanent link"></a></h4>
 <p>You can create an OMPL file that documents the dependencies mdpre infers.
 These are in two categories:</p>
 <ul>
@@ -1598,6 +1612,66 @@ For example:</p>
 <pre><code>mdpre &lt; document.mdp &gt; document.md 2&gt; document.log -r document.opml
 </code></pre>
 <p>You can use the <code>-r</code> and <a href="#creating-a-make-file-fragment"><code>-m</code></a> command line options in the same mdpre run.</p>
+<p><strong>NOTE:</strong> Because the OPML standard does not cover graphics the <code>.png</code> files in the above example won&rsquo;t be seen as graphics by a typical outlining program.</p>
+<h4 id="making-a-mdp-tree-of-files-from-an-opml-file">Making A <code>.mdp</code> Tree Of Files From An OPML File<a class="headerlink" href="#making-a-mdp-tree-of-files-from-an-opml-file" title="Permanent link"></a></h4>
+<p>You might want to start your writing project with an outlining program.
+Many of these can export the outline as an OPML file.
+(These might not be faithful and complete exports - for example if they contain graphics.)</p>
+<p>The opml2mdp program converts such an OPML file to a <em>tree</em> of <code>.mdp</code> files.
+(A tree might comprise a single file, or it might comprise several; That is your choice.)</p>
+<p>opml2mdp is included in mdpre.
+The following invokes opml2mdp, reading the file <code>test.opml</code>.</p>
+<pre><code>opml2mdp &lt; test.opml
+</code></pre>
+<p>For each <code>&lt;outline&gt;</code> element the <code>text</code> attribute will be used.
+(No other elements or attributes will be used.)</p>
+<p>Without any command line parameters opml2mdp will convert the input file to multiple output files:</p>
+<ul>
+<li>A separate <code>.mdp</code> file will be created for each outline item for the first two levels in the hierarchy. <br/><br/>The file names are derived from the <code>text</code> attribute and are designed to be unique.<br/>&nbsp;</li>
+<li>Each level in the hierarchy will become a Markdown heading - up to the first three.</li>
+<li>For the fourth and subsequent levels in the hierarchy each element will become a bulleted list.</li>
+</ul>
+<p>You can override the number of file levels and the level at which bulleting begins.
+For example:</p>
+<pre><code>opml2mdp -f 1 -b 3 &lt; test.opml
+</code></pre>
+<p>will:</p>
+<ul>
+<li>Only create a file at the top level, in effect causing opml2mdp to output a single file. <br/><br/>This would be handy if you weren&rsquo;t running mdpre with the resulting Markdown. <br/>&nbsp;</li>
+<li>Only create two levels of heading, with the third and subsequent levels being bulleted.</li>
+</ul>
+<p>For example, suppose in the above example test.opml consisted of</p>
+<div class="highlight"><pre><span></span><code>&lt;?xml version="1.0"?&gt;
+&lt;opml version="1.0"&gt;
+&lt;head&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;outline text="My Document"&gt;
+  &lt;outline text="My First Section"&gt;
+    &lt;outline text="Bullet One"&gt;
+      &lt;outline text="Sub-bullet A"&gt;
+      &lt;/outline&gt;
+    &lt;/outline&gt;
+    &lt;outline text="Bullet Two"&gt;
+    &lt;/outline&gt;
+  &lt;/outline&gt;
+  &lt;outline text="My Second Section"&gt;
+  &lt;/outline&gt;
+&lt;/outline&gt;
+&lt;/body&gt;
+&lt;/opml&gt;
+</code></pre></div>
+<p>opml2mdp would create a single file <code>my-document.mdp</code>, whose contents are:</p>
+<div class="highlight"><pre><span></span><code># My Document
+
+## My First Section
+
+* Bullet One
+  * Sub-Bullet A
+* Bullet Two
+
+## My Second Section
+</code></pre></div>
 <h3 id="defining-variables">Defining Variables<a class="headerlink" href="#defining-variables" title="Permanent link"></a></h3>
 <p>You can define variables on the command line when you run mdpre. Use the <code>-d</code> switch. For example</p>
 <pre><code>mdpre -v -dfred -dbrian &lt; test.mdp &gt; test.md

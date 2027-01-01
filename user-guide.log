@@ -1,6 +1,6 @@
 
-mdpre Markdown Preprocessor v1.3+ (13 December, 2026)
-=====================================================
+mdpre Markdown Preprocessor v1.3.1 (20 December, 2026)
+======================================================
 
 Cheetah templating engine imported
 
@@ -13,9 +13,9 @@ Def output = stdout
 
 Def input = stdin
 
-Def node = Mac.domain_not_set.invalid
+Def node = Mac-Studio-Max.local
 
-Def version = Darwin Kernel Version 27.3.0: Sat Nov 14 17:11:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T6000
+Def version = Darwin Kernel Version 27.4.0: Sat Dec  5 00:11:05 PST 2026; root:xnu-13432.80.42~45/RELEASE_ARM64_T6000
 
 Def architecture = 64bit Mach-O
 
@@ -23,7 +23,7 @@ Def machine = arm64
 
 Def system = Darwin
 
-Def release = 27.3.0
+Def release = 27.4.0
 
 Def python_version = 3.14.3
 
@@ -31,21 +31,21 @@ Def python_implementation = CPython
 
 Def processor = arm
 
-Def mdpre_date = 13 December, 2026
+Def mdpre_date = 20 December, 2026
 
-Def mdpre_level = 1.3+
+Def mdpre_level = 1.3.1
 
 Def userid = martinpacker
 
-Def day = 13
+Def day = 1
 
-Def month = December
+Def month = January
 
 Def year = 2026
 
-Def time = 15&colon;54
+Def time = 14&colon;42
 
-Def date = 13 December&comma; 2026
+Def date = 1 January&comma; 2026
 
 Def TOC = Table Of Contents
 
@@ -66,7 +66,17 @@ Table Of Contents - spec '2 * Table Of Contents'
 
 ..... .....  Creating A Make File Fragment
 
-..... .....  Creating A Resource Dependency Tree In OPML Format
+..... .....  OPML Support
+
+..... ..... .....  Creating A Resource Dependency Tree In OPML Format
+
+..... ..... .....  Making A `.mdp` Tree Of Files From An OPML File
+
+My Document
+
+.....  My First Section
+
+.....  My Second Section
 
 ..... .....  Defining Variables
 
@@ -196,7 +206,7 @@ CSV Start
 
 CSV Stop
 
------------------------------------------------------
+------------------------------------------------------
 - Processing completed.
------------------------------------------------------
+------------------------------------------------------
 
