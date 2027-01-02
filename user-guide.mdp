@@ -345,7 +345,8 @@ For each `<outline>` element the `text` attribute will be used.
 Without any command line parameters opml2mdp will convert the input file to multiple output files:
 
 * A separate `.mdp` file will be created for each outline item for the first two levels in the hierarchy. \
-<br/><br/>The file names are derived from the `text` attribute and are designed to be unique.
+<br/><br/>The file names are derived from the `text` attribute and are designed to be unique. \
+(Some characters are substituted for and guaranteeing uniqueness might entail adding a numeric suffix to the filename.)
 <br/>&nbsp;
 * Each level in the hierarchy will become a Markdown heading - up to the first three.
 * For the fourth and subsequent levels in the hierarchy each element will become a bulleted list.
@@ -401,6 +402,13 @@ opml2mdp would create a single file `my-document.mdp`, whose contents are:
 
 ```
 
+Without the `-o` command line parameter the top level `<outline>` element's `text` attribute is used to form the basis for the top level `.mdp` file.
+But you can use `-o` to override this behaviour:
+
+* If on your command line you specify `-o stdout` opml2mdp will write the top level file to stdout. \
+You might do this, for example, to pipe directly into mdpre.
+* If on your command line you specify `-o` with a filename opml2mdp will create the top level file with that name. \
+You might do this, for example, to ensure the toplevel filename remains the same while the level 1 heading could change.
 
 ### Defining Variables
 

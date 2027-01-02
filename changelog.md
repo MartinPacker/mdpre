@@ -22,7 +22,7 @@
 ### Releases
 
 
-### v1.3.1+ - 1 January, 2027
+### v1.4 - 2 January, 2027
 
 * **<span class="blue">NEW</span>** opml2mdp introduced - converting an [OPML](https://opml.org/) file to a tree of .mdp files.
 

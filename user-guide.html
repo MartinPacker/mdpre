@@ -1357,7 +1357,7 @@ body .markdown-body
 <h1 id="markdown-preprocessor-user-guide">Markdown Preprocessor User Guide<a class="headerlink" href="#markdown-preprocessor-user-guide" title="Permanent link"></a></h1>
 <p>This document describes the mdpre Markdown preprocessor.</p>
 <p>In this document we&rsquo;ll refer to it as &ldquo;mdpre&rdquo;, pronounced &ldquo;em dee pree&rdquo;.</p>
-<p>This document was converted to HTML at 14&colon;42 on 1 January&comma; 2026.</p>
+<p>This document was converted to HTML at 16&colon;07 on 2 January&comma; 2026.</p>
 <h3 id="table-of-contents">Table Of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link"></a></h3>
 <ul>
 <li><a href="#why-a-preprocessor">Why A Preprocessor?</a></li>
@@ -1627,7 +1627,7 @@ The following invokes opml2mdp, reading the file <code>test.opml</code>.</p>
 (No other elements or attributes will be used.)</p>
 <p>Without any command line parameters opml2mdp will convert the input file to multiple output files:</p>
 <ul>
-<li>A separate <code>.mdp</code> file will be created for each outline item for the first two levels in the hierarchy. <br/><br/>The file names are derived from the <code>text</code> attribute and are designed to be unique.<br/>&nbsp;</li>
+<li>A separate <code>.mdp</code> file will be created for each outline item for the first two levels in the hierarchy. <br/><br/>The file names are derived from the <code>text</code> attribute and are designed to be unique. (Some characters are substituted for and guaranteeing uniqueness might entail adding a numeric suffix to the filename.)<br/>&nbsp;</li>
 <li>Each level in the hierarchy will become a Markdown heading - up to the first three.</li>
 <li>For the fourth and subsequent levels in the hierarchy each element will become a bulleted list.</li>
 </ul>
@@ -1672,6 +1672,12 @@ For example:</p>
 
 ## My Second Section
 </code></pre></div>
+<p>Without the <code>-o</code> command line parameter the top level <code>&lt;outline&gt;</code> element&rsquo;s <code>text</code> attribute is used to form the basis for the top level <code>.mdp</code> file.
+But you can use <code>-o</code> to override this behaviour:</p>
+<ul>
+<li>If on your command line you specify <code>-o stdout</code> opml2mdp will write the top level file to stdout. You might do this, for example, to pipe directly into mdpre.</li>
+<li>If on your command line you specify <code>-o</code> with a filename opml2mdp will create the top level file with that name. You might do this, for example, to ensure the toplevel filename remains the same while the level 1 heading could change.</li>
+</ul>
 <h3 id="defining-variables">Defining Variables<a class="headerlink" href="#defining-variables" title="Permanent link"></a></h3>
 <p>You can define variables on the command line when you run mdpre. Use the <code>-d</code> switch. For example</p>
 <pre><code>mdpre -v -dfred -dbrian &lt; test.mdp &gt; test.md

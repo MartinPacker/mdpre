@@ -13,7 +13,7 @@ Def output = stdout
 
 Def input = stdin
 
-Def node = Mac-Studio-Max.local
+Def node = Mac.domain_not_set.invalid
 
 Def version = Darwin Kernel Version 27.4.0: Sat Dec  5 00:11:05 PST 2026; root:xnu-13432.80.42~45/RELEASE_ARM64_T6000
 
@@ -37,22 +37,22 @@ Def mdpre_level = 1.3.1
 
 Def userid = martinpacker
 
-Def day = 1
+Def day = 2
 
 Def month = January
 
 Def year = 2026
 
-Def time = 13&colon;41
+Def time = 16&colon;08
 
-Def date = 1 January&comma; 2026
+Def date = 2 January&comma; 2026
 
 This Is The Change Log For mdpre Markdown Preprocessor
 
 Table Of Contents - spec '2 2 Releases'
 
 2 2 Releases
-..... .....  v1.3.1+ - 1 January, 2027
+..... .....  v1.4 - 2 January, 2027
 
 ..... .....  v1.3.1 - 20 December, 2026
 

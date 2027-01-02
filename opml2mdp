@@ -14,8 +14,8 @@ arguments = len(sys.argv) - 1
 
 lastArgument = ""
 
-opml2mdp_level = "1.3.1+"
-opml2mdp_date = "31 December, 2026"
+opml2mdp_level = "1.4"
+opml2mdp_date = "2 January, 2027"
 banner = "opml2mdp OPML to .mdp converter v" + opml2mdp_level + " (" + opml2mdp_date + ")"
 
 # Check if only purpose of the run is to pick up the version
@@ -24,6 +24,10 @@ if arguments > 0:
         sys.stderr.write("\n" + banner + "\n\n")
 
         exit()
+
+want_stdout = False
+want_file = False
+topLevelFilename = None
 
 
 # Argument parsing
@@ -69,6 +73,24 @@ for arg in range(1, arguments + 1):
             except:
                 sys.stderr.write("First bullet level is not an integer. Ignoring\n")
 
+    elif argument == "-o":
+        if arg > arguments - 1:
+            sys.stderr.write("-o with neither a filename nor \"stdout\". Ignoring\n")
+
+        else:
+            outputParameter = sys.argv[arg + 1]
+            
+            if outputParameter.lower() == "stdout":
+                want_stdout = True
+                want_file = False
+                
+                topLevelFilename = None
+
+            else:
+                want_stdout = False
+                want_file = True
+                
+                topLevelFilename = outputParameter
 
 filenames = set()
 filenameIncrementer = 1
@@ -80,6 +102,8 @@ def confectFilename(sourceString):
       .replace("\"", "")
       .replace("'", "")
       .replace(".", "")
+      .replace("\t", "")
+      .replace("&", "")
       .lower()
     )
     
@@ -95,6 +119,10 @@ def confectFilename(sourceString):
     return filename
     
 def handleLevel(level, element):
+    global want_file, want_stdout, topLevelFilename
+    
+    print(want_stdout)
+
     text = element.attrib['text']
 
     if level < lastFileLevel:
@@ -108,8 +136,20 @@ def handleLevel(level, element):
             childFilename = handleLevel(level + 1, child)
             fileText += f"=include {childFilename}\n"
 
-        with open(filename, "w", encoding="utf-8") as file:
-            file.write(fileText)
+        if level == 1:
+            if want_stdout:
+                sys.stdout.write(fileText)
+            
+            elif want_file:
+                with open(topLevelFilename, "w", encoding="utf-8") as file:
+                    file.write(fileText)
+
+            else:
+                with open(filename, "w", encoding="utf-8") as file:
+                    file.write(fileText)
+        else:
+            with open(filename, "w", encoding="utf-8") as file:
+                file.write(fileText)
 
         return filename
 
